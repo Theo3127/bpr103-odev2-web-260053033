@@ -23,7 +23,7 @@
       <section class="menu-bolum">
         <div class="section-title"><h2>Menü</h2><div class="horizontal"><span id="urunAdet" class="muted"></span><a href="#sepetPanel" class="cart-jump">Sepete git ↓</a></div></div>
         <div id="kategoriler" class="chip-group" aria-label="Ürün kategorileri"></div>
-        <form id="aramaForm" class="arama"><label for="arama">Ürün ara</label><div class="horizontal"><input id="arama" type="search" placeholder="Kahve, çikolata..."><button>Ara</button></div></form>
+        <form id="aramaForm" class="arama"><label for="arama">Ürün ara</label><div class="horizontal"><input id="arama" type="search" placeholder="Kahve, çikolata..."><button>Ara</button></div><label for="enFazlaFiyat">En fazla fiyat (TL)</label><input id="enFazlaFiyat" type="number" min="0" step="any" placeholder="Örn. 100"></form>
         <div class="filters"><label class="check"><input id="vejetaryen" type="checkbox"> Yalnızca vejetaryen</label><label class="check"><input id="stokta" type="checkbox"> Yalnızca stokta olanlar</label></div>
         <div class="sort"><span class="muted">Fiyat:</span><div id="siralamalar" class="chip-group"><button type="button" class="chip secili" data-sirala="">Varsayılan</button><button type="button" class="chip" data-sirala="fiyat-artan">Artan ↑</button><button type="button" class="chip" data-sirala="fiyat-azalan">Azalan ↓</button></div></div>
         <p id="dovizBilgi" class="notice" aria-live="polite"></p><p id="istekYolu" class="request"></p>
