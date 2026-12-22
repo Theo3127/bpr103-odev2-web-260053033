@@ -82,7 +82,7 @@ async function menuYukle(ilk = false) {
     menuCiz(alan, urunler, kur, ekle);
     sepetKilitGoster();
   } catch (hata) {
-    if (no === istekNo) hataGoster(alan, hata);
+    if (no === istekNo) hataGoster(alan, hata, () => menuYukle(true));
   } finally {
     if (no === istekNo) filtreAktif(true);
   }

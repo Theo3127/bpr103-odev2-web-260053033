@@ -97,3 +97,8 @@ footer{text-align:center;font-size:.83rem;color:var(--muted);padding:25px 12px;b
 .cart-jump{color:#0d5d57;font-weight:700;font-size:.82rem;text-decoration:none}
 .cart-jump:focus-visible{outline:3px solid #dbb763;outline-offset:2px}
 @media(min-width:960px){.cart-jump{display:none}}
+
+/* Hata kutusu tüm grid genişliğini kullanır; mobilde düğmeler satırdan taşmaz. */
+.stats > .notice, .stats > .error, #siparisPanel > .notice, #siparisPanel > .error {grid-column:1/-1}
+.retry {display:block;margin-top:10px;min-height:44px}
+@media(max-width:480px){.admin-product .horizontal{flex-wrap:wrap}.section-title{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:0;overflow-wrap:anywhere}.order-card .horizontal{flex-wrap:wrap}}

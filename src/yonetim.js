@@ -3,12 +3,16 @@ import { urunleriGetir, istatistikGetir, urunEkle, urunGuncelle, urunSil,
   siparisleriGetir, siparisGuncelle, siparisSil } from "./api.js";
 import { sec, eleman, buton, durumGoster, hataGoster, siparisCiz, seciliYap } from "./ekran.js";
 let duzenlenenId = null, durum = "", siparisIstekNo = 0;
+let urunIstekNo = 0, istatistikIstekNo = 0;
+let kaydediliyor = false;
 
 async function istatistikYukle() {
+  const no = ++istatistikIstekNo;
   const alan = sec("istatistikler");
   durumGoster(alan, "Yükleniyor...");
   try {
     const veri = await istatistikGetir();
+    if (no !== istatistikIstekNo) return;
     const bilgiler = [["Ürün sayısı", veri.urunSayisi], ["Ortalama fiyat", veri.ortalamaFiyat + " TL"],
       ["Tükenen", veri.stoktaOlmayan], ...Object.entries(KATEGORILER).map(([id, ad]) => [ad, veri.kategoriler[id]])];
     alan.replaceChildren();
@@ -17,7 +21,7 @@ async function istatistikYukle() {
       kart.append(eleman("span", ad, "muted"), eleman("strong", String(deger)));
       alan.append(kart);
     }
-  } catch (hata) { hataGoster(alan, hata); }
+  } catch (hata) { if (no === istatistikIstekNo) hataGoster(alan, hata, istatistikYukle); }
 }
 function formSifirla() {
   duzenlenenId = null;
@@ -27,6 +31,7 @@ function formSifirla() {
   sec("urunVazgec").classList.add("gizli");
 }
 function duzenle(u) {
+  if (kaydediliyor) return;
   duzenlenenId = u.id;
   sec("urunFormBaslik").textContent = "Ürün düzenle #" + u.id;
   sec("urunAd").value = u.ad;
@@ -41,11 +46,13 @@ function duzenle(u) {
   sec("urunFormBaslik").scrollIntoView({ block: "nearest" });
 }
 async function urunListesiYukle() {
+  const no = ++urunIstekNo;
   const alan = sec("yonetimUrunler"), yenile = sec("urunYenile");
   yenile.disabled = true;
   durumGoster(alan, "Yükleniyor...");
   try {
     const urunler = await urunleriGetir();
+    if (no !== urunIstekNo) return;
     alan.replaceChildren();
     if (!urunler.length) return durumGoster(alan, "Henüz ürün yok.");
     for (const u of urunler) {
@@ -54,7 +61,7 @@ async function urunListesiYukle() {
       bilgi.append(eleman("strong", u.ad), eleman("p", KATEGORILER[u.kategori] + " · " + u.fiyat + " TL", "muted"));
       const islemler = eleman("div", "", "horizontal");
       const sil = buton("Sil", async () => {
-        if (!confirm(u.ad + " silinsin mi?")) return;
+        if (kaydediliyor || !confirm(u.ad + " silinsin mi?")) return;
         sil.disabled = true;
         try {
           await urunSil(u.id);
@@ -68,8 +75,8 @@ async function urunListesiYukle() {
       satir.append(bilgi, eleman("span", u.stokta ? "Stokta" : "Tükendi", "tag " + (u.stokta ? "green" : "red")), islemler);
       alan.append(satir);
     }
-  } catch (hata) { hataGoster(alan, hata); }
-  finally { yenile.disabled = false; }
+  } catch (hata) { if (no === urunIstekNo) hataGoster(alan, hata, urunListesiYukle); }
+  finally { if (no === urunIstekNo) yenile.disabled = false; }
 }
 async function siparisPanelYukle() {
   const no = ++siparisIstekNo;
@@ -85,31 +92,33 @@ async function siparisPanelYukle() {
     if (!siparisler.length) return durumGoster(alan, "Henüz sipariş yok.");
     for (const s of siparisler) {
       const kart = siparisCiz(s), islemler = eleman("div", "", "horizontal");
-      const islemYap = async (b, islem, metin) => {
-        b.disabled = true;
+      const islemYap = async (islem, metin) => {
+        const dugmeler = [...islemler.querySelectorAll("button")];
+        if (dugmeler.some(d => d.disabled)) return;
+        for (const d of dugmeler) d.disabled = true;
         try {
           await islem();
           durumGoster(sec("siparisPanelMesaj"), metin, "success");
           await siparisPanelYukle();
         } catch (hata) { hataGoster(sec("siparisPanelMesaj"), hata); }
-        finally { b.disabled = false; }
+        finally { for (const d of dugmeler) d.disabled = false; }
       };
       if (s.durum !== "teslim-edildi") {
         const sonraki = s.durum === "hazirlaniyor" ? "hazir" : "teslim-edildi";
         const b = buton(sonraki === "hazir" ? "Hazır" : "Teslim edildi",
-          () => islemYap(b, () => siparisGuncelle(s.id, sonraki), "Sipariş durumu güncellendi."));
+          () => islemYap(() => siparisGuncelle(s.id, sonraki), "Sipariş durumu güncellendi."));
         islemler.append(b);
       }
       if (s.durum === "hazirlaniyor") {
         const b = buton("İptal et", () => {
-          if (confirm("Sipariş iptal edilsin mi?")) islemYap(b, () => siparisSil(s.id), "Sipariş iptal edildi.");
+          if (confirm("Sipariş iptal edilsin mi?")) islemYap(() => siparisSil(s.id), "Sipariş iptal edildi.");
         }, "danger-link");
         islemler.append(b);
       }
       kart.append(islemler);
       alan.append(kart);
     }
-  } catch (hata) { if (no === siparisIstekNo) hataGoster(alan, hata); }
+  } catch (hata) { if (no === siparisIstekNo) hataGoster(alan, hata, siparisPanelYukle); }
   finally {
     if (no === siparisIstekNo) {
       yenile.disabled = false;
@@ -128,18 +137,26 @@ export function yonetimBaslat() {
   sec("urunYenile").addEventListener("click", () => Promise.all([urunListesiYukle(), istatistikYukle()]));
   sec("urunForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const alan = sec("urunFormMesaj"), b = sec("urunKaydet");
+    if (kaydediliyor) return;
+    const alan = sec("urunFormMesaj");
+    const id = duzenlenenId;
     const govde = { ad: sec("urunAd").value, kategori: sec("urunKategori").value, fiyat: Number(sec("urunFiyat").value),
       aciklama: sec("urunAciklama").value, vejetaryen: sec("urunVejetaryen").checked, stokta: sec("urunStokta").checked };
-    b.disabled = true; sec("urunVazgec").disabled = true; durumGoster(alan, "Yükleniyor...");
+    kaydediliyor = true;
+    const formElemanlari = [...sec("urunForm").elements];
+    for (const alan of formElemanlari) alan.disabled = true;
+    durumGoster(alan, "Yükleniyor...");
     try {
-      if (duzenlenenId === null) await urunEkle(govde);
-      else await urunGuncelle(duzenlenenId, govde);
+      if (id === null) await urunEkle(govde);
+      else await urunGuncelle(id, govde);
       formSifirla();
       durumGoster(alan, "Ürün kaydedildi.", "success");
       await Promise.all([urunListesiYukle(), istatistikYukle()]);
     } catch (hata) { hataGoster(alan, hata); }
-    finally { b.disabled = false; sec("urunVazgec").disabled = false; }
+    finally {
+      kaydediliyor = false;
+      for (const alan of formElemanlari) alan.disabled = false;
+    }
   });
   for (const b of sec("durumFiltre").querySelectorAll("button")) b.addEventListener("click", () => {
     durum = b.dataset.durum; seciliYap(sec("durumFiltre"), b); siparisPanelYukle();

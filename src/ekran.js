@@ -17,7 +17,7 @@ export function buton(metin, islem, sinif = "", pasif = false) {
 export function durumGoster(alan, metin, sinif = "notice") {
   alan.replaceChildren(eleman("p", metin, sinif));
 }
-export function hataGoster(alan, hata) {
+export function hataGoster(alan, hata, tekrarDene) {
   const kutu = eleman("div", "", "error");
   kutu.append(eleman("strong", hata.durumKodu ? hata.message : "Sunucuya ulaşılamıyor. Biraz sonra tekrar deneyin."));
   if (hata.ayrintilar?.length) {
@@ -25,6 +25,7 @@ export function hataGoster(alan, hata) {
     for (const ayrinti of hata.ayrintilar) liste.append(eleman("li", ayrinti));
     kutu.append(liste);
   }
+  if (tekrarDene) kutu.append(buton("Tekrar dene", tekrarDene, "secondary retry"));
   alan.replaceChildren(kutu);
 }
 const sayi = n => n.toFixed(2).replace(".", ",");

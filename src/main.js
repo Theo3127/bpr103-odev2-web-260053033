@@ -13,12 +13,13 @@ function sekmeAc(sekme) {
   sec("yonetimSekme").classList.toggle("secili", yonetim);
   sec("musteriSekme").setAttribute("aria-pressed", String(!yonetim));
   sec("yonetimSekme").setAttribute("aria-pressed", String(yonetim));
-  localStorage.setItem("odev2-sekme", sekme);
+  try { localStorage.setItem("odev2-sekme", sekme); } catch { /* Sekmeler depolama kapalıyken de çalışır. */ }
   if (yonetim) yonetimYenile();
   else musteriYenile();
 }
 sec("musteriSekme").addEventListener("click", () => sekmeAc("musteri"));
 sec("yonetimSekme").addEventListener("click", () => sekmeAc("yonetim"));
-const ilkSekme = localStorage.getItem("odev2-sekme") === "yonetim" ? "yonetim" : "musteri";
+let ilkSekme = "musteri";
+try { if (localStorage.getItem("odev2-sekme") === "yonetim") ilkSekme = "yonetim"; } catch { /* Varsayılan müşteri sekmesi. */ }
 sekmeAc(ilkSekme);
 if (ilkSekme === "yonetim") musteriYenile();
