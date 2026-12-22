@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#124143">
+  <title>Kılıç Beach Café | Sipariş</title>
+  <script type="module" crossorigin src="./index-BEvi6bVR.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-db_c7IZr.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">☕</span><div><strong>Kılıç Beach Café</strong><small>Alanya · Sahil</small></div></div>
+    <nav aria-label="Uygulama sekmeleri">
+      <button id="musteriSekme" class="secili" type="button">Müşteri</button>
+      <button id="yonetimSekme" type="button">Yönetim</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="musteriBolum">
+    <div class="hero"><div><p class="eyebrow">KILIÇ BEACH CAFÉ</p><h1>Sahilde bir kahve molası.</h1><p>Menümüzden seç, masanı belirt, siparişin masanda hazır olsun.</p></div><div class="hero-sun" aria-hidden="true">☀</div></div>
+    <div class="musteri-grid">
+      <section class="menu-bolum">
+        <div class="section-title"><h2>Menü</h2><div class="horizontal"><span id="urunAdet" class="muted"></span><a href="#sepetPanel" class="cart-jump">Sepete git ↓</a></div></div>
+        <div id="kategoriler" class="chip-group" aria-label="Ürün kategorileri"></div>
+        <form id="aramaForm" class="arama"><label for="arama">Ürün ara</label><div class="horizontal"><input id="arama" type="search" placeholder="Kahve, çikolata..."><button>Ara</button></div><label for="enFazlaFiyat">En fazla fiyat (TL)</label><input id="enFazlaFiyat" type="number" min="0" step="any" placeholder="Örn. 100"></form>
+        <div class="filters"><label class="check"><input id="vejetaryen" type="checkbox"> Yalnızca vejetaryen</label><label class="check"><input id="stokta" type="checkbox"> Yalnızca stokta olanlar</label></div>
+        <div class="sort"><span class="muted">Fiyat:</span><div id="siralamalar" class="chip-group"><button type="button" class="chip secili" data-sirala="">Varsayılan</button><button type="button" class="chip" data-sirala="fiyat-artan">Artan ↑</button><button type="button" class="chip" data-sirala="fiyat-azalan">Azalan ↓</button></div></div>
+        <p id="dovizBilgi" class="notice" aria-live="polite"></p><p id="istekYolu" class="request"></p>
+        <div id="menu" class="urun-grid" aria-live="polite"></div>
+      </section>
+      <aside id="sepetPanel" class="sidebar">
+        <section class="panel">
+          <div class="section-title"><h2>Sepet</h2><span id="sepetAdet" class="count">0</span></div>
+          <div id="sepet" aria-live="polite"></div>
+          <div class="total"><span>Tahmini toplam</span><strong id="sepetToplam">0 TL</strong></div>
+          <p class="muted">Kesin tutar sipariş onayında gösterilir.</p>
+          <form id="siparisForm" novalidate>
+            <label for="masaNo">Masa numarası (1–30)</label><input id="masaNo" type="number" placeholder="Örn. 12">
+            <button id="siparisGonder" class="wide">Siparişi gönder</button>
+          </form>
+          <div id="siparisSonuc" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+          <h2>Siparişimi takip et</h2>
+          <form id="takipForm" novalidate><label for="takipNo">Sipariş numarası</label><div class="horizontal"><input id="takipNo" type="number" placeholder="Sipariş no"><button id="takipSorgula">Sorgula</button></div></form>
+          <div id="takipSonuc" aria-live="polite"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+  <section id="yonetimBolum" class="gizli">
+    <div class="hero admin-hero"><div><p class="eyebrow">KILIÇ BEACH CAFÉ</p><h1>Yönetim paneli</h1><p>Menüyü güncelle, gelen siparişleri takip et.</p></div></div>
+    <h2>Ürün istatistikleri</h2><div id="istatistikler" class="stats" aria-live="polite"></div>
+    <div class="yonetim-grid">
+      <section class="panel">
+        <h2 id="urunFormBaslik">Yeni ürün ekle</h2><div id="urunFormMesaj" aria-live="polite"></div>
+        <form id="urunForm" novalidate>
+          <label for="urunAd">Ürün adı</label><input id="urunAd" placeholder="Örn. Espresso">
+          <label for="urunKategori">Kategori</label><select id="urunKategori"></select>
+          <label for="urunFiyat">Fiyat (TL)</label><input id="urunFiyat" type="number" placeholder="85">
+          <label for="urunAciklama">Açıklama</label><textarea id="urunAciklama" rows="3"></textarea>
+          <label class="check"><input id="urunVejetaryen" type="checkbox"> Vejetaryen</label>
+          <label class="check"><input id="urunStokta" type="checkbox" checked> Stokta</label>
+          <div class="horizontal"><button id="urunKaydet">Ekle</button><button type="button" id="urunVazgec" class="secondary gizli">Vazgeç</button></div>
+        </form>
+      </section>
+      <section class="panel"><div class="section-title"><h2>Ürün yönetimi</h2><button id="urunYenile" class="secondary" type="button">Yenile</button></div><div id="yonetimUrunMesaj" aria-live="polite"></div><div id="yonetimUrunler" aria-live="polite"></div></section>
+    </div>
+    <section class="panel orders"><div class="section-title"><h2>Sipariş paneli</h2><button id="siparisYenile" class="secondary" type="button">Yenile</button></div><div id="durumFiltre" class="chip-group"><button class="chip secili" data-durum="">Tümü</button><button class="chip" data-durum="hazirlaniyor">Hazırlanıyor</button><button class="chip" data-durum="hazir">Hazır</button><button class="chip" data-durum="teslim-edildi">Teslim edildi</button></div><div id="siparisPanelMesaj" aria-live="polite"></div><div id="siparisPanel" aria-live="polite"></div></section>
+  </section>
+</main>
+<footer>BPR103 Ödev 2 | Oktay Kılıç | 260053033</footer>
+</body>
+</html>
