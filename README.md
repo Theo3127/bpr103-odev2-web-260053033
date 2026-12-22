@@ -11,8 +11,8 @@
 - Program: Bilgisayar Programcılığı
 - GitHub Kullanıcı Adı: Theo3127
 - GitHub Repo Linki: https://github.com/Theo3127/bpr103-odev2-api-260053033, https://github.com/Theo3127/bpr103-odev2-web-260053033
-- Yayın Adresi (Ön Yüz): https://theo3127.github.io/bpr103-odev2-web-260053033/ (hedef adres; canlı yayın doğrulanmadı)
-- API Adresi: http://localhost:3000 (yerel; Render yayın adresi doğrulanmadı)
+- Yayın Adresi (Ön Yüz): https://theo3127.github.io/bpr103-odev2-web-260053033/
+- API Adresi: https://bpr103-odev2-api-260053033.onrender.com
 
 ## Kılıç Beach Café uygulaması
 
@@ -56,7 +56,7 @@ npm test
 
 ### Yayın
 
-Render'dan gerçek API adresini aldıktan sonra `src/config.js` içerisindeki varsayılan yayın adresini güncelleyin; geliştirmede localhost kullanılmalıdır. Ardından `npm run build` komutunu çalıştırıp docs klasörünü main dalına gönderin. GitHub Pages ayarı: Deploy from a branch / main /docs. **Uyarı:** Bu yedekteki `docs/` klasörü daha önceki bir derlemedir; son kaynak ve gerçek Render adresiyle `npm run build` çalıştırılmadan yayımlanacak güncel çıktı olarak kullanılmamalıdır.
+Render adresi `src/config.js` içinde, geliştirme için localhost tanımlıdır. `npm run build` komutu docs klasörünü oluşturur. GitHub Pages ayarı: Deploy from a branch / main /docs.
 
 ### Bilinen sınırlar
 
@@ -64,3 +64,9 @@ Render ücretsiz planda uyuyabilir; ilk istek gecikebilir. Geçici JSON dosyalar
 
 **Yapay zekâ kullanımı:** ChatGPT kod geliştirme ve yerel testlerde kullanıldı. Öğrencinin kendi katkısı ve açıklaması gereklidir.
 
+
+### Canlı ekran çıktıları (22.12.2026)
+
+![Müşteri](ekran-goruntuleri/01-musteri-yayin.png)
+
+![Yönetim](ekran-goruntuleri/07-yonetim-yayin.png)
